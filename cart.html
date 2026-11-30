@@ -62,6 +62,7 @@
         <div class="search-bar" id="searchBarDesktop">
           <i class="fas fa-search"></i>
           <input type="text" id="searchInput" placeholder="Search products, brands…" autocomplete="off"/>
+          <button type="button" class="voice-search-btn" title="Search by Voice" style="background:none;border:none;color:var(--primary);cursor:pointer;padding:0 8px;font-size:.95rem;"><i class="fas fa-microphone"></i></button>
           <div class="search-suggestions" id="searchSuggestions"></div>
         </div>
         <button class="icon-btn search-mobile-btn" id="searchMobileBtn" title="Search">
@@ -128,6 +129,10 @@
           <span>Delivery Charge</span>
           <span id="deliveryRow">₹49</span>
         </div>
+        <div class="summary-row">
+          <span>Delivery Partner Tip</span>
+          <span id="tipRow">₹0</span>
+        </div>
         <div class="summary-row" style="font-size:.82rem;color:var(--text-muted)">
           <span>Estimated Taxes &amp; GST</span>
           <span>Included</span>
@@ -191,6 +196,24 @@
             <button class="btn btn-outline" id="cartPincodeBtn" style="padding:.35rem .65rem;font-size:.78rem;">Estimate</button>
           </div>
           <div id="cartPincodeRes" style="font-size:.75rem;margin-top:.35rem;"></div>
+        </div>
+
+        <!-- Tip Delivery Partner -->
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:.85rem;margin-top:.75rem;border:1px solid var(--border);">
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.4rem;"><i class="fas fa-heart text-danger"></i> Tip your delivery partner</div>
+          <div style="display:flex;gap:.5rem;">
+            <button type="button" class="btn btn-outline tip-btn" data-tip="20" style="padding:.3rem .6rem;font-size:.78rem;">₹20</button>
+            <button type="button" class="btn btn-outline tip-btn" data-tip="30" style="padding:.3rem .6rem;font-size:.78rem;">₹30</button>
+            <button type="button" class="btn btn-outline tip-btn" data-tip="50" style="padding:.3rem .6rem;font-size:.78rem;">₹50</button>
+          </div>
+        </div>
+
+        <!-- Delivery Instructions -->
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:.85rem;margin-top:.75rem;border:1px solid var(--border);">
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.4rem;"><i class="fas fa-clipboard-list text-primary"></i> Delivery Instructions</div>
+          <label class="filter-check" style="font-size:.78rem;margin-bottom:.25rem;"><input type="radio" name="deliveryInstruction" value="Leave at doorstep" checked> Leave at doorstep</label>
+          <label class="filter-check" style="font-size:.78rem;margin-bottom:.25rem;"><input type="radio" name="deliveryInstruction" value="Call before delivery"> Call before delivery</label>
+          <label class="filter-check" style="font-size:.78rem;"><input type="radio" name="deliveryInstruction" value="Do not ring bell"> Do not ring doorbell</label>
         </div>
 
         <!-- Action Buttons -->
