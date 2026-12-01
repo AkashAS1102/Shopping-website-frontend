@@ -180,6 +180,24 @@
             </label>
           </div>
 
+          <div class="form-group" style="margin-top:1rem;">
+            <label style="font-weight:700;font-size:.9rem;display:block;margin-bottom:.5rem;"><i class="far fa-clock text-primary"></i> Preferred Delivery Time Slot</label>
+            <div class="delivery-slots-grid">
+              <div class="slot-card selected" data-slot="morning">
+                <div class="slot-title">Morning</div>
+                <div class="slot-time">8 AM – 12 PM</div>
+              </div>
+              <div class="slot-card" data-slot="afternoon">
+                <div class="slot-title">Afternoon</div>
+                <div class="slot-time">1 PM – 5 PM</div>
+              </div>
+              <div class="slot-card" data-slot="evening">
+                <div class="slot-title">Evening Prime</div>
+                <div class="slot-time">6 PM – 9 PM (+₹29)</div>
+              </div>
+            </div>
+          </div>
+
           <div class="checkout-btn-row">
             <button type="submit" class="btn btn-primary" style="padding:.9rem 2rem;">
               Continue to Payment <i class="fas fa-arrow-right"></i>
@@ -418,8 +436,9 @@
 
           <div class="success-actions">
             <button class="btn btn-outline" id="printInvoiceBtn"><i class="fas fa-print"></i> Print Invoice</button>
-            <a href="index.html" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Continue Shopping</a>
-            <a href="account.html" class="btn btn-outline"><i class="fas fa-clock-rotate-left"></i> Track in My Orders</a>
+            <button class="btn btn-outline" id="downloadInvoiceBtn"><i class="fas fa-download"></i> Save HTML</button>
+            <button class="btn btn-primary" id="trackNewOrderBtn"><i class="fas fa-truck-fast"></i> Live Track Order</button>
+            <a href="index.html" class="btn btn-outline"><i class="fas fa-shopping-bag"></i> Continue Shopping</a>
           </div>
         </div>
       </div>
