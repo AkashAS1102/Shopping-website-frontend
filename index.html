@@ -62,6 +62,7 @@
         <div class="search-bar" id="searchBarDesktop">
           <i class="fas fa-search"></i>
           <input type="text" id="searchInput" placeholder="Search products, brands…" autocomplete="off" />
+          <button type="button" class="voice-search-btn" title="Search by Voice" style="background:none;border:none;color:var(--primary);cursor:pointer;padding:0 8px;font-size:.95rem;"><i class="fas fa-microphone"></i></button>
           <div class="search-suggestions" id="searchSuggestions"></div>
         </div>
         <button class="icon-btn search-mobile-btn" id="searchMobileBtn" title="Search">
@@ -189,6 +190,14 @@
       <div class="trust-item"><i class="fas fa-award"></i><div><strong>100% Genuine</strong><span>Authentic products only</span></div></div>
     </div>
   </section>
+
+  <!-- ===== LIVE BANK OFFERS TICKER ===== -->
+  <section class="container" style="margin-top:1.5rem;">
+    <div class="bank-offers-container" id="bankOffersTicker"></div>
+  </section>
+
+  <!-- ===== DEAL OF THE DAY SPOTLIGHT ===== -->
+  <section class="container" id="dealSpotlightWrap"></section>
 
   <!-- ===== CATEGORIES ===== -->
   <section class="categories section" id="categories">
@@ -566,6 +575,9 @@
 
   <!-- ===== COMPARE DOCK CONTAINER ===== -->
   <div class="compare-dock" id="compareDock"></div>
+
+  <!-- ===== FLOATING LUCKY WHEEL TRIGGER ===== -->
+  <button id="floatingSpinBtn" style="position:fixed;bottom:2rem;left:2rem;z-index:999;background:var(--grad-primary);color:#fff;border:none;border-radius:50px;padding:.65rem 1.15rem;box-shadow:0 6px 20px rgba(255,107,53,0.35);font-weight:800;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;" title="Spin & Win Coupons!"><i class="fas fa-dice fa-spin"></i> Spin &amp; Win</button>
 
   <!-- ===== TOAST ===== -->
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
