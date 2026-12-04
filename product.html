@@ -62,6 +62,7 @@
         <div class="search-bar" id="searchBarDesktop">
           <i class="fas fa-search"></i>
           <input type="text" id="searchInput" placeholder="Search products, brands…" autocomplete="off"/>
+          <button type="button" class="voice-search-btn" title="Search by Voice" style="background:none;border:none;color:var(--primary);cursor:pointer;padding:0 8px;font-size:.95rem;"><i class="fas fa-microphone"></i></button>
           <div class="search-suggestions" id="searchSuggestions"></div>
         </div>
         <button class="icon-btn search-mobile-btn" id="searchMobileBtn" title="Search">
@@ -98,7 +99,9 @@
       <!-- Populated dynamically by product.js -->
       <div class="spinner"></div>
     </section>
+    <div id="productBankOffers"></div>
     <div id="fbtContainer"></div>
+    <div id="productQAContainer"></div>
   </main>
 
   <!-- ===== TRUST GUARANTEES ===== -->
