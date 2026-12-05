@@ -62,6 +62,7 @@
         <div class="search-bar" id="searchBarDesktop">
           <i class="fas fa-search"></i>
           <input type="text" id="searchInput" placeholder="Search products, brands…" autocomplete="off"/>
+          <button type="button" class="voice-search-btn" title="Search by Voice" style="background:none;border:none;color:var(--primary);cursor:pointer;padding:0 8px;font-size:.95rem;"><i class="fas fa-microphone"></i></button>
           <div class="search-suggestions" id="searchSuggestions"></div>
         </div>
         <button class="icon-btn search-mobile-btn" id="searchMobileBtn" title="Search">
@@ -151,6 +152,12 @@
             <input type="number" id="minPriceInput" placeholder="Min" min="0" style="width:50%;padding:.35rem .5rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-size:.8rem;"/>
             <span style="color:var(--text-muted)">–</span>
             <input type="number" id="maxPriceInput" placeholder="Max" min="0" value="60000" style="width:50%;padding:.35rem .5rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-size:.8rem;"/>
+          </div>
+          <div class="price-preset-group">
+            <button type="button" class="price-preset-btn" data-min="0" data-max="999">&lt; ₹1k</button>
+            <button type="button" class="price-preset-btn" data-min="1000" data-max="4999">₹1k–₹5k</button>
+            <button type="button" class="price-preset-btn" data-min="5000" data-max="19999">₹5k–₹20k</button>
+            <button type="button" class="price-preset-btn" data-min="20000" data-max="60000">₹20k+</button>
           </div>
         </div>
       </div>
