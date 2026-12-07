@@ -2474,3 +2474,372 @@ s { opacity: .6; }
   line-height: 1.5;
   padding-left: 1.4rem;
 }
+
+
+/* ── V4 ENTERPRISE COMPONENTS & LAYOUTS ── */
+
+/* 1. Top Announcement Ticker Bar */
+.announcement-bar {
+  background: linear-gradient(90deg, #1e293b, #334155, #1e293b);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 36px 6px 12px;
+  text-align: center;
+  position: relative;
+  z-index: 1100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.announcement-bar a {
+  color: #fbbf24;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.announcement-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.announcement-close:hover {
+  color: #fff;
+}
+
+/* 2. Brand Spotlight Grid */
+.brand-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.brand-pill-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 0.85rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand-pill-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.brand-pill-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(102, 126, 234, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.brand-pill-count {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* 3. Trending Tags Strip (Shop Page) */
+.trending-tags-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.trending-tag-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.trending-tag-pill:hover, .trending-tag-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* 4. Skeleton Product Cards */
+.skeleton-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.skeleton-img {
+  height: 180px;
+  border-radius: var(--radius-sm);
+}
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+}
+.skeleton-line.short { width: 55%; }
+.skeleton-line.med { width: 80%; }
+
+/* 5. Bulk Tiered Pricing Box */
+.bulk-pricing-box {
+  background: linear-gradient(135deg, rgba(102,126,234,0.06), rgba(118,75,162,0.06));
+  border: 1.5px solid rgba(102,126,234,0.28);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.bulk-pricing-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bulk-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.bulk-tier-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.bulk-tier-card:hover, .bulk-tier-card.active {
+  border-color: var(--primary);
+  background: rgba(102,126,234,0.08);
+}
+.bulk-tier-qty {
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.bulk-tier-save {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* 6. Cart Milestone & Item Note */
+.cart-milestone-card {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.08));
+  border: 1px dashed #f59e0b;
+  border-radius: var(--radius);
+  padding: 0.9rem 1.15rem;
+  margin-top: 0.75rem;
+}
+.milestone-bar-outer {
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+.milestone-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  transition: width 0.5s ease;
+}
+.cart-item-note-wrap {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.cart-item-note-input {
+  flex: 1;
+  font-size: 0.76rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 7. Checkout Saved Address Picker & Loyalty Redeem */
+.saved-addr-picker {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.saved-addr-chip {
+  min-width: 190px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.saved-addr-chip:hover, .saved-addr-chip.selected {
+  border-color: var(--primary);
+  background: rgba(102, 126, 234, 0.07);
+}
+.loyalty-redeem-box {
+  background: rgba(102, 126, 234, 0.07);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+/* 8. Wishlist Budget Meter & Personal Notes */
+.wishlist-budget-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.budget-bar-outer {
+  height: 10px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 0.65rem 0 0.4rem;
+}
+.budget-bar-inner {
+  height: 100%;
+  background: var(--grad-primary);
+  transition: width 0.5s ease, background 0.3s ease;
+}
+.budget-bar-inner.over {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+.wish-note-input {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 9. Account Spending Analytics */
+.spend-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.spend-stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: left;
+}
+.spend-stat-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.spend-stat-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 0.25rem;
+}
+
+/* 10. Contact Service Status & Character Counter */
+.service-status-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #16a34a;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+.status-indicator-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+}
+.char-counter-wrap {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* 11. Keyboard Shortcuts Cheat-Sheet Modal */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.kbd-key {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--primary);
+}

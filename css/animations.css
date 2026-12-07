@@ -435,3 +435,62 @@
 .voice-wave-bar:nth-child(2) { animation-delay: 0.15s; }
 .voice-wave-bar:nth-child(3) { animation-delay: 0.3s; }
 .voice-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+
+/* ── V4 INTERACTIVE ANIMATIONS & MICRO-FX ── */
+@keyframes announcementScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes cardTiltGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(102, 126, 234, 0.14); }
+  50% { box-shadow: 0 12px 30px rgba(255, 107, 53, 0.24); }
+}
+@keyframes toastPopIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+  70% { transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes skeletonPulseWave {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes milestoneCelebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes statusLiveBeacon {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.anim-shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.anim-shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: shimmerSweep 3.2s infinite;
+  pointer-events: none;
+}
+.anim-card-glow { animation: cardTiltGlow 4s ease-in-out infinite; }
+.anim-toast-pop { animation: toastPopIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards; }
+.anim-milestone { animation: milestoneCelebrate 1.5s ease-in-out infinite; }
+.status-beacon { animation: statusLiveBeacon 2s infinite; }
+
+.skeleton-wave {
+  background: linear-gradient(90deg, var(--border) 20%, rgba(255,255,255,0.45) 50%, var(--border) 80%);
+  background-size: 800px 100%;
+  animation: skeletonPulseWave 1.5s infinite linear;
+}
