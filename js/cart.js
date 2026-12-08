@@ -214,6 +214,28 @@ document.addEventListener('DOMContentLoaded', () => {
       pointsEl.style.display = total > 0 ? 'block' : 'none';
     }
 
+    // Free Mystery Gift milestone (₹2,999)
+    const milestoneEl = el('cartMilestoneWrap');
+    if (milestoneEl) {
+      const GIFT_THRESHOLD = 2999;
+      if (subtotal === 0) {
+        milestoneEl.style.display = 'none';
+      } else {
+        milestoneEl.style.display = 'block';
+        const pct = Math.min(100, Math.round((subtotal / GIFT_THRESHOLD) * 100));
+        const remaining = Math.max(0, GIFT_THRESHOLD - subtotal);
+        milestoneEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:700;">
+            <span><i class="fas fa-gift text-warning"></i> ${remaining === 0 ? '🎉 FREE Mystery Gift Unlocked!' : `Add ${formatPrice(remaining)} more for a FREE Mystery Gift!`}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="milestone-bar-outer">
+            <div class="milestone-bar-inner" style="width:${pct}%"></div>
+          </div>
+        `;
+      }
+    }
+
     // Checkout button guard
     const checkoutBtn = el('checkoutBtn');
     if (checkoutBtn) {
@@ -318,6 +340,28 @@ document.addEventListener('DOMContentLoaded', () => {
       LS.set('sn_delivery_instruction', radio.value);
       showToast(`📝 Instruction set: "${radio.value}"`);
     });
+  });
+
+  // ── Share Cart Summary & Save All to Wishlist ──
+  document.getElementById('shareCartBtn')?.addEventListener('click', () => {
+    const cart = getCart();
+    if (!cart.length) { showToast('Cart is empty!', 'warning'); return; }
+    const lines = cart.map(item => {
+      const p = getProductById(item.id);
+      return p ? `• ${p.name} (x${item.qty}) — ${formatPrice(p.price * item.qty)}` : '';
+    }).filter(Boolean);
+    const msg = `My ShopNow Cart:\n${lines.join('\n')}\nTotal: ${formatPrice(getCartTotal())}`;
+    copyToClipboard(msg, 'Shopping list copied to clipboard!');
+  });
+
+  document.getElementById('moveAllToWishBtn')?.addEventListener('click', () => {
+    const cart = getCart();
+    if (!cart.length) { showToast('Cart is empty!', 'warning'); return; }
+    const wish = getWishlist();
+    const merged = Array.from(new Set([...wish, ...cart.map(c => c.id)]));
+    LS.set('sn_wish', merged);
+    updateBadges();
+    showToast(`💖 Saved ${cart.length} cart item(s) to your Wishlist!`, 'success');
   });
 
   // ── Init ──

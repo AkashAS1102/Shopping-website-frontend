@@ -349,4 +349,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof openLuckyWheel === 'function') openLuckyWheel();
   });
 
+  // ══════════════════════════════
+  //  INTERACTIVE BRAND SPOTLIGHT
+  // ══════════════════════════════
+  function initBrandSpotlight() {
+    const brandGrid = document.getElementById('brandSpotlightGrid');
+    if (!brandGrid || typeof PRODUCTS === 'undefined') return;
+    const brandMap = {};
+    PRODUCTS.forEach(p => {
+      if (p.brand) brandMap[p.brand] = (brandMap[p.brand] || 0) + 1;
+    });
+    const topBrands = Object.entries(brandMap)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12);
+    brandGrid.innerHTML = topBrands.map(([brand, count]) => `
+      <a href="shop.html?brand=${encodeURIComponent(brand)}" class="brand-pill-card">
+        <div class="brand-pill-logo">${brand.charAt(0).toUpperCase()}</div>
+        <strong style="font-size:.9rem;">${brand}</strong>
+        <span class="brand-pill-count">${count} Product${count > 1 ? 's' : ''}</span>
+      </a>
+    `).join('');
+  }
+  initBrandSpotlight();
+
+  // ══════════════════════════════
+  //  DYNAMIC CATALOG STATS COUNTER
+  // ══════════════════════════════
+  function initCatalogLiveStats() {
+    if (typeof getCatalogStats !== 'function') return;
+    const stats = getCatalogStats();
+    const prodBadge = document.getElementById('totalCatalogCount');
+    const brandBadge = document.getElementById('totalBrandsCount');
+    if (prodBadge) prodBadge.textContent = `${stats.totalProducts}+`;
+    if (brandBadge) brandBadge.textContent = `${stats.totalBrands}+`;
+  }
+  initCatalogLiveStats();
+
 });

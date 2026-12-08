@@ -1074,3 +1074,231 @@ function getProductQA(productId) {
     { q: 'Is Cash on Delivery (COD) supported for this product?', a: 'Yes, Cash on Delivery is available for all pin codes across India on orders up to ₹10,000.' }
   ];
 }
+
+
+/* ── V4 CATALOG EXPANSION (Products 46-52 + Full Normalization) ── */
+const V4_PRODUCTS = [
+  {
+    id: 46,
+    name: 'Dyson V15 Detect Cordless Stick Vacuum',
+    cat: 'home',
+    brand: 'Dyson',
+    price: 54900,
+    originalPrice: 65900,
+    rating: 4.9,
+    reviews: 940,
+    icon: 'fa-wind',
+    badge: 'PREMIUM',
+    inStock: true,
+    isNew: true,
+    isSale: true,
+    warranty: '2 Years Dyson India Warranty',
+    emiStarting: 4575,
+    description: 'Laser illumination reveals microscopic dust on hard floors. Piezo sensor counts and sizes dust particles continuously and boosts suction automatically.',
+    specs: { 'Suction': '240 AW', 'Runtime': 'Up to 60 mins', 'Filtration': 'Whole-machine HEPA', 'Weight': '3.1 kg', 'Bin Volume': '0.76 L' },
+    img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&auto=format&fit=crop&q=80',
+    tags: ['vacuum', 'dyson', 'home', 'cordless', 'cleaning'],
+    reviewList: [{ name: 'Meera S.', rating: 5, date: '2026-11-12', text: 'The green laser makes cleaning addictive—worth every rupee!' }]
+  },
+  {
+    id: 47,
+    name: 'Kindle Paperwhite Signature Edition (32GB)',
+    cat: 'books',
+    brand: 'Amazon',
+    price: 17999,
+    originalPrice: 19999,
+    rating: 4.8,
+    reviews: 3120,
+    icon: 'fa-tablet-screen-button',
+    badge: 'BESTSELLER',
+    inStock: true,
+    isNew: false,
+    isSale: true,
+    warranty: '1 Year Device Warranty',
+    emiStarting: 1500,
+    description: '6.8" glare-free 300 ppi display, auto-adjusting warm light, wireless charging, and up to 10 weeks of battery life.',
+    specs: { 'Display': '6.8" E-Ink Carta 1200', 'Storage': '32 GB', 'Waterproof': 'IPX8 (2m fresh water)', 'Charging': 'USB-C & Qi Wireless', 'Battery': 'Up to 10 weeks' },
+    img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80',
+    tags: ['kindle', 'ereader', 'books', 'reading', 'amazon'],
+    reviewList: [{ name: 'Siddharth V.', rating: 5, date: '2026-11-04', text: 'Zero eye strain even in bright sunlight or pitch dark.' }]
+  },
+  {
+    id: 48,
+    name: 'Yonex Astrox 99 Pro Graphite Badminton Racket',
+    cat: 'sports',
+    brand: 'Yonex',
+    price: 14490,
+    originalPrice: 18500,
+    rating: 4.9,
+    reviews: 615,
+    icon: 'fa-table-tennis-paddle-ball',
+    badge: 'PRO PICK',
+    inStock: true,
+    isNew: true,
+    isSale: true,
+    warranty: '6 Months Manufacturer Warranty',
+    emiStarting: 1208,
+    description: 'Tournament-grade head-heavy power racket engineered with Rotational Generator System and Namd graphite for steep smashes.',
+    specs: { 'Frame': 'HM Graphite / Namd', 'Weight': '4U (Avg. 83g)', 'Grip': 'G5', 'Max Tension': '28 lbs', 'Balance': 'Head Heavy' },
+    img: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&auto=format&fit=crop&q=80',
+    tags: ['badminton', 'yonex', 'sports', 'racket', 'fitness'],
+    reviewList: [{ name: 'Pranav K.', rating: 5, date: '2026-10-29', text: 'Incredible smash power and crisp shuttle feel.' }]
+  },
+  {
+    id: 49,
+    name: 'Forest Essentials Soundarya Radiance Facial Elixir',
+    cat: 'beauty',
+    brand: 'Forest Essentials',
+    price: 3850,
+    originalPrice: 4400,
+    rating: 4.7,
+    reviews: 490,
+    icon: 'fa-bottle-droplet',
+    badge: 'LUXURY',
+    inStock: true,
+    isNew: false,
+    isSale: true,
+    warranty: '100% Authentic Ayurvedic Seal',
+    emiStarting: 321,
+    description: '24K Gold Bhasma-infused Ayurvedic facial serum crafted with saffron, cow ghee, and ashwagandha for luminous skin.',
+    specs: { 'Volume': '30 ml', 'Key Actives': '24K Gold, Saffron, Lotus', 'Skin Type': 'All Skin Types', 'Origin': 'Made in India' },
+    img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&auto=format&fit=crop&q=80',
+    tags: ['skincare', 'beauty', 'serum', 'ayurvedic', 'elixir'],
+    reviewList: [{ name: 'Ananya B.', rating: 5, date: '2026-11-18', text: 'Leaves skin glowing without feeling greasy.' }]
+  },
+  {
+    id: 50,
+    name: 'Apple AirPods Pro (2nd Gen, USB-C MagSafe)',
+    cat: 'electronics',
+    brand: 'Apple',
+    price: 21900,
+    originalPrice: 24900,
+    rating: 4.9,
+    reviews: 4510,
+    icon: 'fa-ear-listen',
+    badge: 'HOT',
+    inStock: true,
+    isNew: true,
+    isSale: true,
+    warranty: '1 Year Apple Official Warranty',
+    emiStarting: 1825,
+    description: 'Powered by H2 chip with up to 2x more Active Noise Cancellation, Adaptive Audio, Conversation Awareness, and IP54 dust/water resistance.',
+    specs: { 'Chip': 'Apple H2', 'ANC': '2x Active Noise Cancellation', 'Case': 'MagSafe USB-C w/ U1 Chip', 'Battery': 'Up to 30 hrs total', 'Resistance': 'IP54' },
+    img: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&auto=format&fit=crop&q=80',
+    tags: ['airpods', 'apple', 'earbuds', 'anc', 'electronics'],
+    reviewList: [{ name: 'Kabir M.', rating: 5, date: '2026-11-21', text: 'Transparency mode sounds completely natural. Best earbuds hands down.' }]
+  },
+  {
+    id: 51,
+    name: 'Minimalist Ceramic Pour-Over Coffee Maker Set',
+    cat: 'home',
+    brand: 'BrewCraft',
+    price: 1699,
+    originalPrice: 2499,
+    rating: 4.6,
+    reviews: 328,
+    icon: 'fa-mug-hot',
+    badge: 'NEW',
+    inStock: true,
+    isNew: true,
+    isSale: true,
+    warranty: '6 Months Transit Breakage Cover',
+    emiStarting: 142,
+    description: 'Hand-glazed stoneware V60 dripper and 600ml borosilicate glass carafe with reusable stainless steel micro-mesh filter.',
+    specs: { 'Capacity': '600 ml', 'Material': 'Stoneware & Borosilicate', 'Filter': 'Dual-layer SS Mesh', 'Dishwasher Safe': 'Yes' },
+    img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80',
+    tags: ['coffee', 'home', 'kitchen', 'ceramic', 'pourover'],
+    reviewList: [{ name: 'Devika N.', rating: 5, date: '2026-11-09', text: 'Looks gorgeous on the counter and brews super clean cups.' }]
+  },
+  {
+    id: 52,
+    name: 'Levi\'s 511 Slim Fit Stretch Indigo Jeans',
+    cat: 'fashion',
+    brand: 'Levi\'s',
+    price: 2599,
+    originalPrice: 3999,
+    rating: 4.6,
+    reviews: 1875,
+    icon: 'fa-shirt',
+    badge: '35% OFF',
+    inStock: true,
+    isNew: false,
+    isSale: true,
+    warranty: '30-Day Easy Exchange',
+    emiStarting: 217,
+    description: 'Modern slim cut with room to move. Crafted with Water<Less cotton-elastane blend for all-day comfort.',
+    specs: { 'Fit': 'Slim Fit', 'Material': '98% Cotton, 2% Elastane', 'Rise': 'Mid Rise', 'Wash': 'Dark Indigo' },
+    sizes: ['28', '30', '32', '34', '36'],
+    img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&auto=format&fit=crop&q=80',
+    tags: ['jeans', 'levis', 'fashion', 'denim', 'men'],
+    reviewList: [{ name: 'Harsh G.', rating: 5, date: '2026-10-30', text: 'Perfect slim fit and great stretch fabric.' }]
+  }
+];
+
+V4_PRODUCTS.forEach(p => {
+  if (!PRODUCTS.some(existing => existing.id === p.id)) {
+    PRODUCTS.push(p);
+  }
+});
+
+// Normalize earlier EXTRA_PRODUCTS & MORE_PRODUCTS so every item has icon, description, inStock, specs, emiStarting
+(function normalizeAllProducts() {
+  const catIcons = {
+    electronics: 'fa-microchip',
+    fashion: 'fa-shirt',
+    home: 'fa-couch',
+    sports: 'fa-dumbbell',
+    beauty: 'fa-sparkles',
+    books: 'fa-book'
+  };
+  PRODUCTS.forEach(p => {
+    if (!p.description && p.desc) p.description = p.desc;
+    if (!p.icon) p.icon = catIcons[p.cat] || 'fa-box-open';
+    if (typeof p.inStock === 'undefined') p.inStock = (p.stock === undefined || p.stock > 0);
+    if (typeof p.isSale === 'undefined') p.isSale = !!(p.originalPrice && p.originalPrice > p.price);
+    if (!p.emiStarting) p.emiStarting = Math.max(99, Math.round(p.price / 12));
+    if (!p.warranty) p.warranty = '1 Year ShopNow Assured Warranty';
+    if (!p.specs && Array.isArray(p.features)) {
+      p.specs = {};
+      p.features.slice(0, 4).forEach((f, idx) => { p.specs[`Highlight ${idx + 1}`] = f; });
+    }
+    if (!p.img) p.img = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';
+  });
+})();
+
+/* ── ANNOUNCEMENTS & TRENDING SEARCH TAGS ── */
+const SHOP_ANNOUNCEMENTS = [
+  '⚡ Mega Tech Fest: Extra 15% OFF with code <strong>SUPERDEAL</strong> — <a href="shop.html?cat=electronics">Shop Electronics</a>',
+  '🚚 Free Express Delivery across India on all orders above ₹499 + Free 30-Day Returns!',
+  '🎁 Unlock a FREE Mystery Gift on Cart orders above ₹2,999 — <a href="cart.html">View Cart</a>',
+  '🎲 Feeling lucky? Press <a href="javascript:void(0)" onclick="if(typeof openLuckyWheel===\'function\')openLuckyWheel()">Spin &amp; Win</a> to claim up to ₹500 OFF!'
+];
+
+const SEARCH_TRENDING_TAGS = [
+  'Headphones', 'Smartwatch', 'Nike', 'Sony', 'Keychron', 'AirPods', 'Coffee', 'Yoga', 'Books', 'Dyson'
+];
+
+const BULK_DISCOUNT_TIERS = [
+  { minQty: 1, label: '1 Unit', discountPct: 0, note: 'Standard Price' },
+  { minQty: 2, label: '2–4 Units', discountPct: 5, note: 'Save 5% Extra' },
+  { minQty: 5, label: '5+ Units', discountPct: 12, note: 'Save 12% Bulk' }
+];
+
+function getBulkDiscount(qty, unitPrice) {
+  let pct = 0;
+  if (qty >= 5) pct = 12;
+  else if (qty >= 2) pct = 5;
+  const discountedUnit = Math.round(unitPrice * (1 - pct / 100));
+  return { pct, discountedUnit, savedPerUnit: unitPrice - discountedUnit, totalSaved: (unitPrice - discountedUnit) * qty };
+}
+
+function getTrendingSearchTags() {
+  return SEARCH_TRENDING_TAGS;
+}
+
+function getCatalogStats() {
+  const brands = new Set(PRODUCTS.map(p => p.brand).filter(Boolean));
+  const cats = {};
+  PRODUCTS.forEach(p => { cats[p.cat] = (cats[p.cat] || 0) + 1; });
+  return { totalProducts: PRODUCTS.length, totalBrands: brands.size, categoryCounts: cats };
+}

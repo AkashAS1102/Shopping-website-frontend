@@ -141,7 +141,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="wishlist-detail-btn" id="shareProductBtn" title="Share Product">
           <i class="fas fa-share-nodes"></i>
         </button>
+        <button class="wishlist-detail-btn" id="productPriceAlertBtn" title="Price Drop Alert">
+          <i class="fas fa-bell"></i>
+        </button>
       </div>
+
+      <!-- Bulk Tiered Quantity Savings -->
+      <div id="bulkPricingBox"></div>
 
       <!-- Pincode Delivery Estimator -->
       <div class="pincode-checker">
@@ -452,7 +458,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(bar);
 
       document.getElementById('stickyAddBtn')?.addEventListener('click', () => {
-        addToCart(product.id, currentQty);
+        const currentCount = parseInt(document.getElementById('qtyNum')?.textContent || qty || 1);
+        addToCart(product.id, currentCount);
       });
 
       document.getElementById('stickyWishBtn')?.addEventListener('click', () => {
@@ -462,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    const mainAtcBtn = document.getElementById('addToCartBtn');
+    const mainAtcBtn = document.getElementById('detailAddCart') || document.getElementById('addToCartBtn');
     if (mainAtcBtn) {
       window.addEventListener('scroll', throttle(() => {
         const rect = mainAtcBtn.getBoundingClientRect();
@@ -597,6 +604,66 @@ document.addEventListener('DOMContentLoaded', () => {
       }).catch(() => {});
     } else {
       copyToClipboard(window.location.href, 'Product link copied to clipboard!');
+    }
+  });
+
+  // ── Bulk Tiered Quantity Savings Calculator ──
+  function initBulkPricing() {
+    const box = document.getElementById('bulkPricingBox');
+    if (!box || typeof BULK_DISCOUNT_TIERS === 'undefined' || typeof getBulkDiscount !== 'function') return;
+
+    const renderBulk = (qty) => {
+      const info = getBulkDiscount(qty, product.price);
+      box.innerHTML = `
+        <div class="bulk-pricing-box">
+          <div class="bulk-pricing-title">
+            <i class="fas fa-boxes-stacked text-primary"></i> Buy More, Save More (Bulk Discounts)
+            ${info.pct > 0 ? `<span class="badge badge-success" style="margin-left:auto;font-size:.72rem;">Saving ${formatPrice(info.totalSaved)} (${info.pct}% off)</span>` : ''}
+          </div>
+          <div class="bulk-tiers-grid">
+            ${BULK_DISCOUNT_TIERS.map(t => {
+              const tierCalc = getBulkDiscount(t.minQty, product.price);
+              const isActive = (t.minQty === 1 && qty === 1) || (t.minQty === 2 && qty >= 2 && qty < 5) || (t.minQty === 5 && qty >= 5);
+              return `
+                <div class="bulk-tier-card ${isActive ? 'active' : ''}" data-qty="${t.minQty}">
+                  <div class="bulk-tier-qty">${t.label}</div>
+                  <div style="font-size:.82rem;font-weight:700;color:var(--primary);margin:.15rem 0;">${formatPrice(tierCalc.discountedUnit)}/ea</div>
+                  <div class="bulk-tier-save">${t.note}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll('.bulk-tier-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const targetQty = parseInt(card.dataset.qty || 1);
+          const qtyNumEl = document.getElementById('qtyNum');
+          if (qtyNumEl) qtyNumEl.textContent = targetQty;
+          renderBulk(targetQty);
+          showToast(`📦 Selected ${targetQty} unit${targetQty > 1 ? 's' : ''} pack!`, 'info');
+        });
+      });
+    };
+
+    const initialQty = parseInt(document.getElementById('qtyNum')?.textContent || 1);
+    renderBulk(initialQty);
+
+    document.getElementById('qtyPlus')?.addEventListener('click', () => {
+      setTimeout(() => renderBulk(parseInt(document.getElementById('qtyNum')?.textContent || 1)), 20);
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => {
+      setTimeout(() => renderBulk(parseInt(document.getElementById('qtyNum')?.textContent || 1)), 20);
+    });
+  }
+  initBulkPricing();
+
+  // ── Price Drop / Restock Alert Subscription ──
+  document.getElementById('productPriceAlertBtn')?.addEventListener('click', () => {
+    const email = prompt(`Notify me if "${product.name}" drops below ${formatPrice(product.price)}. Enter your email:`);
+    if (email && email.includes('@')) {
+      showToast(`🔔 Price alert active for ${email}!`, 'success');
     }
   });
 

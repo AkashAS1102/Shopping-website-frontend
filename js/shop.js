@@ -470,7 +470,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ── Trending Search Tags Bar ──
+  function initTrendingTags() {
+    const bar = document.getElementById('trendingTagsBar');
+    if (!bar || typeof getTrendingSearchTags !== 'function') return;
+    const tags = getTrendingSearchTags();
+    bar.innerHTML = `<span style="font-size:.78rem;font-weight:700;color:var(--text-muted);margin-right:.25rem;"><i class="fas fa-fire text-primary"></i> Trending:</span>` +
+      tags.map(t => `<button type="button" class="trending-tag-pill ${urlQ.toLowerCase() === t.toLowerCase() ? 'active' : ''}" data-tag="${t}">${t}</button>`).join('');
+
+    bar.querySelectorAll('.trending-tag-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        window.location.href = `shop.html?q=${encodeURIComponent(pill.dataset.tag)}`;
+      });
+    });
+  }
+
+  // ── Support ?brand= URL Parameter ──
+  const urlBrand = params.get('brand') || '';
+
   // ── Initialize ──
   initBrands();
+  if (urlBrand && brandChecklist) {
+    const targetBrandCb = Array.from(brandChecklist.querySelectorAll('.brand-check')).find(cb => cb.value.toLowerCase() === urlBrand.toLowerCase());
+    if (targetBrandCb) targetBrandCb.checked = true;
+  }
+  initTrendingTags();
   applyFilters();
 });

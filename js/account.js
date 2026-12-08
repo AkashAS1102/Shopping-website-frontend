@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAddresses();
     renderDashboardWishlist();
     renderLoyaltyRewards();
+    renderSpendingAnalytics();
+    refreshWalletDisplay();
   }
 
   function showAuth() {
@@ -619,6 +621,54 @@ document.addEventListener('DOMContentLoaded', () => {
     LS.set('sn_2fa_enabled', enabled);
     showToast(enabled ? '🛡️ Two-Factor Authentication Enabled via SMS' : 'Two-Factor Authentication Disabled', enabled ? 'success' : 'warning');
   });
+
+  // ── 18. Spending Analytics & Wallet Top-Up ──
+  function renderSpendingAnalytics() {
+    const wrap = document.getElementById('spendAnalyticsGrid');
+    if (!wrap) return;
+    const orders = LS.get('sn_orders', []);
+    const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const avgOrder = orders.length ? Math.round(totalSpent / orders.length) : 0;
+    const totalItems = orders.reduce((sum, o) => sum + (o.items ? o.items.reduce((s, i) => s + i.qty, 0) : 1), 0);
+    const estSavings = Math.round(totalSpent * 0.18);
+
+    wrap.innerHTML = `
+      <div class="spend-stat-card">
+        <div class="spend-stat-label">Total Orders</div>
+        <div class="spend-stat-val">${orders.length}</div>
+      </div>
+      <div class="spend-stat-card">
+        <div class="spend-stat-label">Lifetime Spend</div>
+        <div class="spend-stat-val" style="color:var(--primary)">${formatPrice(totalSpent)}</div>
+      </div>
+      <div class="spend-stat-card">
+        <div class="spend-stat-label">Items Purchased</div>
+        <div class="spend-stat-val">${totalItems}</div>
+      </div>
+      <div class="spend-stat-card">
+        <div class="spend-stat-label">Est. Savings</div>
+        <div class="spend-stat-val" style="color:var(--success)">${formatPrice(estSavings)}</div>
+      </div>
+    `;
+  }
+
+  function refreshWalletDisplay() {
+    const el = document.getElementById('accWalletBalance');
+    if (el && typeof getWalletBalance === 'function') {
+      el.textContent = formatPrice(getWalletBalance());
+    }
+  }
+
+  document.getElementById('walletTopUpBtn')?.addEventListener('click', () => {
+    const amt = prompt('Enter amount to add to ShopNow Wallet (₹):', '500');
+    const val = parseInt(amt);
+    if (!isNaN(val) && val > 0 && typeof topUpWallet === 'function') {
+      const nextBal = topUpWallet(val);
+      refreshWalletDisplay();
+      showToast(`💳 Added ${formatPrice(val)}! New Wallet Balance: ${formatPrice(nextBal)}`, 'success');
+    }
+  });
+  window.addEventListener('walletUpdated', refreshWalletDisplay);
 
   // ── Initialize ──
   checkAuthState();

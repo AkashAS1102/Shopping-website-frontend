@@ -335,4 +335,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ── 11. Live Character Counter & Subject Smart Templates ──
+  const msgArea = document.getElementById('cMessage');
+  const msgCounter = document.getElementById('cMsgCounter');
+  if (msgArea && msgCounter) {
+    const updateCounter = () => {
+      const len = msgArea.value.length;
+      msgCounter.textContent = `${len} / 500 characters`;
+      msgCounter.style.color = len > 450 ? 'var(--accent)' : 'var(--text-muted)';
+    };
+    msgArea.addEventListener('input', updateCounter);
+    updateCounter();
+  }
+
+  document.getElementById('cSubject')?.addEventListener('change', (e) => {
+    if (!msgArea || msgArea.value.trim().length > 0) return;
+    const templates = {
+      delivery: 'Hi Team, my order #SN-XXXXXX was expected today. Could you please share an updated delivery ETA?',
+      returns: 'Hello, I would like to request a return pickup for my recent order #SN-XXXXXX because...',
+      payment: 'Hi Support, my payment attempt had an issue on order #SN-XXXXXX. Transaction reference:'
+    };
+    if (templates[e.target.value]) {
+      msgArea.value = templates[e.target.value];
+      msgArea.dispatchEvent(new Event('input'));
+    }
+  });
+
+  // ── 12. Clear Support Ticket History ──
+  document.getElementById('clearTicketsBtn')?.addEventListener('click', () => {
+    const tickets = LS.get('sn_support_tickets', []);
+    if (!tickets.length) { showToast('No tickets to clear.', 'info'); return; }
+    if (confirm('Clear all archived support tickets from this browser?')) {
+      LS.set('sn_support_tickets', []);
+      renderSupportTickets();
+      showToast('Ticket history cleared.');
+    }
+  });
+
 });

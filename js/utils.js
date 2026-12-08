@@ -880,20 +880,35 @@ function initKeyboardShortcuts() {
     if (e.key === 'Escape') {
       closeQuickView();
       closeSideCart();
+      document.getElementById('shortcutsModal')?.classList.remove('active');
+      document.getElementById('luckyWheelModal')?.classList.remove('active');
+      document.getElementById('orderTrackerModal')?.classList.remove('active');
     }
-    // "/" focuses the search bar if not typing in input/textarea
-    if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+    // "/" focuses the search bar
+    if (e.key === '/') {
       e.preventDefault();
-      const searchInput = document.getElementById('globalSearch') || document.querySelector('.search-bar input');
+      const searchInput = document.getElementById('searchInput') || document.getElementById('globalSearch') || document.querySelector('.search-bar input');
       if (searchInput) {
         searchInput.focus();
         searchInput.select();
       }
     }
+    // "?" opens keyboard shortcuts modal
+    if (e.key === '?') {
+      e.preventDefault();
+      if (typeof openShortcutsModal === 'function') openShortcutsModal();
+    }
     // Alt + C opens side cart drawer
     if (e.altKey && (e.key === 'c' || e.key === 'C')) {
       e.preventDefault();
       openSideCart();
+    }
+    // Alt + T toggles dark/light theme
+    if (e.altKey && (e.key === 't' || e.key === 'T')) {
+      e.preventDefault();
+      document.querySelector('.theme-toggle-btn')?.click();
     }
   });
 }
@@ -1049,6 +1064,7 @@ function playSound(type = 'click') {
 function initVoiceSearch() {
   const micBtns = document.querySelectorAll('.voice-search-btn');
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let activeRecognition = null;
 
   micBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1079,33 +1095,33 @@ function initVoiceSearch() {
         document.body.appendChild(modal);
         document.getElementById('closeVoiceModalBtn')?.addEventListener('click', () => {
           modal.classList.remove('active');
-          if (recognition) recognition.stop();
+          if (activeRecognition) activeRecognition.stop();
         });
       }
 
       modal.classList.add('active');
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'en-IN';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+      activeRecognition = new SpeechRecognition();
+      activeRecognition.lang = 'en-IN';
+      activeRecognition.interimResults = false;
+      activeRecognition.maxAlternatives = 1;
 
-      recognition.onresult = (event) => {
+      activeRecognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
         modal.classList.remove('active');
         showToast(`🎙️ Heard: "${transcript}"`);
-        const searchInput = document.getElementById('globalSearch') || document.querySelector('.search-bar input');
+        const searchInput = document.getElementById('searchInput') || document.getElementById('globalSearch') || document.querySelector('.search-bar input');
         if (searchInput) {
           searchInput.value = transcript;
           window.location.href = `shop.html?q=${encodeURIComponent(transcript)}`;
         }
       };
 
-      recognition.onerror = () => {
+      activeRecognition.onerror = () => {
         modal.classList.remove('active');
         showToast('❌ Voice not recognized. Please try again.', 'error');
       };
 
-      recognition.start();
+      activeRecognition.start();
     });
   });
 }
@@ -1276,4 +1292,105 @@ document.addEventListener('DOMContentLoaded', () => {
       playSound('cart');
     }
   });
+});
+
+
+/* ── 31. TOP ANNOUNCEMENT TICKER BAR ── */
+function initAnnouncementBar() {
+  if (sessionStorage.getItem('sn_announce_closed') === '1') return;
+  if (typeof SHOP_ANNOUNCEMENTS === 'undefined' || !SHOP_ANNOUNCEMENTS.length) return;
+  let bar = document.getElementById('topAnnouncementBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'topAnnouncementBar';
+    bar.className = 'announcement-bar';
+    document.body.prepend(bar);
+  }
+  let idx = 0;
+  const updateMsg = () => {
+    bar.innerHTML = `
+      <span class="anim-slide-up">${SHOP_ANNOUNCEMENTS[idx]}</span>
+      <button class="announcement-close" id="closeAnnouncementBtn" title="Dismiss"><i class="fas fa-times"></i></button>
+    `;
+    document.getElementById('closeAnnouncementBtn')?.addEventListener('click', () => {
+      bar.remove();
+      sessionStorage.setItem('sn_announce_closed', '1');
+    });
+  };
+  updateMsg();
+  setInterval(() => {
+    if (!document.getElementById('topAnnouncementBar')) return;
+    idx = (idx + 1) % SHOP_ANNOUNCEMENTS.length;
+    updateMsg();
+  }, 5500);
+}
+
+/* ── 32. SKELETON LOADER GENERATOR ── */
+function renderSkeletonCards(container, count = 6) {
+  if (!container) return;
+  container.innerHTML = Array.from({ length: count }).map(() => `
+    <div class="skeleton-card">
+      <div class="skeleton-img skeleton-wave"></div>
+      <div class="skeleton-line short skeleton-wave"></div>
+      <div class="skeleton-line med skeleton-wave"></div>
+      <div class="skeleton-line short skeleton-wave"></div>
+    </div>
+  `).join('');
+}
+
+/* ── 33. WALLET BALANCE HELPERS ── */
+function getWalletBalance() {
+  return parseFloat(LS.get('sn_wallet', '1500'));
+}
+
+function topUpWallet(amount) {
+  const numeric = parseFloat(amount);
+  if (isNaN(numeric) || numeric <= 0) return getWalletBalance();
+  const updated = getWalletBalance() + numeric;
+  LS.set('sn_wallet', updated);
+  window.dispatchEvent(new Event('walletUpdated'));
+  return updated;
+}
+
+function deductWallet(amount) {
+  const cur = getWalletBalance();
+  if (cur < amount) return false;
+  LS.set('sn_wallet', cur - amount);
+  window.dispatchEvent(new Event('walletUpdated'));
+  return true;
+}
+
+/* ── 34. KEYBOARD SHORTCUTS CHEAT-SHEET MODAL ── */
+function openShortcutsModal() {
+  let modal = document.getElementById('shortcutsModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'shortcutsModal';
+    modal.className = 'wheel-modal-overlay';
+    modal.innerHTML = `
+      <div class="wheel-box" style="max-width:500px;">
+        <button id="closeShortcutsBtn" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.2rem;color:var(--text-muted);cursor:pointer;"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom:.25rem;"><i class="fas fa-keyboard text-primary"></i> Keyboard Shortcuts</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);">Navigate ShopNow like a pro</p>
+        <div class="shortcuts-grid">
+          <div class="shortcut-row"><span>Focus Search</span><span class="kbd-key">/</span></div>
+          <div class="shortcut-row"><span>Open Cart Drawer</span><span class="kbd-key">Alt + C</span></div>
+          <div class="shortcut-row"><span>Toggle Dark Mode</span><span class="kbd-key">Alt + T</span></div>
+          <div class="shortcut-row"><span>Close Modals</span><span class="kbd-key">Esc</span></div>
+          <div class="shortcut-row"><span>Page / Slide Nav</span><span class="kbd-key">← / →</span></div>
+          <div class="shortcut-row"><span>This Help Menu</span><span class="kbd-key">?</span></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    document.getElementById('closeShortcutsBtn')?.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  }
+  modal.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAnnouncementBar();
 });

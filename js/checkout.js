@@ -452,4 +452,60 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     showToast('✨ Form autofilled with sample address!', 'info');
   });
+
+  // ── Saved Address Quick-Picker ──
+  function initSavedAddressPicker() {
+    const picker = document.getElementById('savedAddressPicker');
+    if (!picker) return;
+    const addresses = LS.get('sn_addresses', []);
+    if (!addresses.length) {
+      picker.style.display = 'none';
+      return;
+    }
+    picker.innerHTML = addresses.map(a => `
+      <div class="saved-addr-chip" data-addr='${JSON.stringify(a).replace(/'/g, "&apos;")}'>
+        <div style="font-weight:700;font-size:.82rem;color:var(--primary);margin-bottom:.2rem;"><i class="fas fa-map-pin"></i> ${a.tag}</div>
+        <div style="font-size:.76rem;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.street}</div>
+        <div style="font-size:.74rem;color:var(--text-muted);">${a.city} – ${a.pincode}</div>
+      </div>
+    `).join('');
+
+    picker.querySelectorAll('.saved-addr-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        picker.querySelectorAll('.saved-addr-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        const addr = JSON.parse(chip.dataset.addr);
+        const map = { address: addr.street, city: addr.city, state: addr.state, pincode: addr.pincode };
+        Object.entries(map).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && val) el.value = val;
+        });
+        showToast(`🏠 Applied "${addr.tag}" address!`, 'info');
+      });
+    });
+  }
+  initSavedAddressPicker();
+
+  // ── Loyalty Points Redemption Toggle ──
+  function initLoyaltyRedemption() {
+    const chk = document.getElementById('loyaltyRedeemCheck');
+    const availEl = document.getElementById('availPointsRedeem');
+    const coTotalEl = document.getElementById('coTotal');
+    const pts = parseInt(LS.get('sn_points', '350'));
+    const maxRedeem = Math.min(pts, 500);
+    if (availEl) availEl.textContent = maxRedeem;
+
+    chk?.addEventListener('change', () => {
+      const subtotal = cart.reduce((s, i) => {
+        const p = getProductById(i.id);
+        return s + (p ? p.price * i.qty : 0);
+      }, 0);
+      const delivery = subtotal > 499 ? 0 : 49;
+      const discount = chk.checked ? Math.min(maxRedeem, subtotal) : 0;
+      const finalAmt = Math.max(0, subtotal + delivery - discount);
+      if (coTotalEl) coTotalEl.textContent = formatPrice(finalAmt);
+      if (chk.checked) showToast(`🪙 Applied ${formatPrice(discount)} Loyalty Points discount!`, 'success');
+    });
+  }
+  initLoyaltyRedemption();
 });

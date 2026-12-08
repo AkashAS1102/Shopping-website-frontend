@@ -235,6 +235,73 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // ── Wishlist Budget Meter ──
+  function updateBudgetMeter() {
+    const card = document.getElementById('wishlistBudgetCard');
+    if (!card) return;
+    const ids = getWishlist();
+    const totalWorth = ids.reduce((acc, id) => {
+      const p = getProductById(id);
+      return acc + (p ? p.price : 0);
+    }, 0);
+    const budget = parseInt(LS.get('sn_wish_budget', '25000'));
+    const pct = budget > 0 ? Math.min(100, Math.round((totalWorth / budget) * 100)) : 0;
+    const isOver = totalWorth > budget;
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+        <div style="font-weight:700;font-size:.9rem;"><i class="fas fa-piggy-bank text-primary"></i> Wishlist Budget Planner</div>
+        <div style="display:flex;align-items:center;gap:.6rem;font-size:.82rem;">
+          <span>Target: <strong>${formatPrice(budget)}</strong></span>
+          <button type="button" id="editBudgetBtn" class="btn-text" style="font-size:.78rem;">Edit</button>
+        </div>
+      </div>
+      <div class="budget-bar-outer">
+        <div class="budget-bar-inner ${isOver ? 'over' : ''}" style="width:${pct}%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);">
+        <span>Saved Total: <strong>${formatPrice(totalWorth)}</strong></span>
+        <span style="color:${isOver ? 'var(--accent)' : 'var(--success)'};font-weight:700;">
+          ${isOver ? `Over budget by ${formatPrice(totalWorth - budget)}` : `${formatPrice(budget - totalWorth)} remaining`}
+        </span>
+      </div>
+    `;
+
+    document.getElementById('editBudgetBtn')?.addEventListener('click', () => {
+      const next = prompt('Set your wishlist shopping budget (₹):', budget);
+      if (next && !isNaN(parseInt(next)) && parseInt(next) > 0) {
+        LS.set('sn_wish_budget', parseInt(next));
+        updateBudgetMeter();
+        showToast('💰 Wishlist budget updated!', 'success');
+      }
+    });
+  }
+
+  // ── Export Wishlist Text List ──
+  document.getElementById('exportWishlistBtn')?.addEventListener('click', () => {
+    const ids = getWishlist();
+    if (!ids.length) { showToast('Wishlist is empty!', 'warning'); return; }
+    const text = ids.map((id, i) => {
+      const p = getProductById(id);
+      return p ? `${i + 1}. ${p.name} (${p.brand || p.cat}) — ${formatPrice(p.price)}` : '';
+    }).filter(Boolean).join('\n');
+    const blob = new Blob([`ShopNow Saved Wishlist\n======================\n${text}`], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ShopNow_Wishlist_${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('📄 Wishlist exported!', 'success');
+  });
+
   // ── Init ──
   renderWishlist();
+  updateBudgetMeter();
+  window.addEventListener('wishlistUpdated', () => {
+    renderWishlist();
+    updateBudgetMeter();
+  });
 });
