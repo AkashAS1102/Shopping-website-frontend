@@ -142,7 +142,14 @@
           <span>Grand Total</span>
           <span id="total">₹0</span>
         </div>
+        <div id="cartMilestoneWrap" class="cart-milestone-card" style="display:none;"></div>
         <div id="cartPointsReward" style="margin-top:.75rem;padding:.5rem .75rem;background:rgba(255,107,53,0.08);border:1px dashed var(--primary);border-radius:var(--radius-sm);font-size:.8rem;color:var(--text);display:none;"></div>
+
+        <!-- Quick Cart Share & Batch Save -->
+        <div style="display:flex;gap:.5rem;margin-top:.85rem;">
+          <button type="button" id="shareCartBtn" class="btn btn-outline" style="flex:1;padding:.4rem .6rem;font-size:.78rem;justify-content:center;"><i class="fas fa-share-nodes"></i> Copy List</button>
+          <button type="button" id="moveAllToWishBtn" class="btn btn-outline" style="flex:1;padding:.4rem .6rem;font-size:.78rem;justify-content:center;"><i class="far fa-heart"></i> Save All</button>
+        </div>
 
         <!-- Coupon Section -->
         <div style="margin-top:1.25rem;">
