@@ -198,9 +198,9 @@
       <!-- RIGHT: INTERACTIVE CONTACT FORM -->
       <div class="contact-form-wrap">
         <form id="contactForm" class="contact-form">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem;">
             <h3 style="margin:0;"><i class="fas fa-paper-plane" style="color:var(--primary);margin-right:.4rem"></i> Send a Message</h3>
-            <span style="font-size:.78rem;color:var(--text-muted);">Avg. response: &lt; 15 mins</span>
+            <span class="service-status-strip" style="margin:0;padding:.25rem .65rem;font-size:.74rem;"><span class="status-indicator-dot status-beacon"></span> All Support Desks Online</span>
           </div>
 
           <div class="form-row">
@@ -240,7 +240,11 @@
 
           <div class="form-group">
             <label for="cMessage">Message Details *</label>
-            <textarea id="cMessage" rows="5" placeholder="Please describe your query in detail so we can resolve it quickly…" required></textarea>
+            <textarea id="cMessage" rows="5" maxlength="500" placeholder="Please describe your query in detail so we can resolve it quickly…" required></textarea>
+            <div class="char-counter-wrap">
+              <span>Tip: Selecting a topic auto-suggests a template</span>
+              <span id="cMsgCounter">0 / 500 characters</span>
+            </div>
           </div>
 
           <button type="submit" class="btn btn-primary full-width" style="padding:1rem;justify-content:center;">
@@ -267,9 +271,12 @@
 
         <!-- My Past Support Tickets -->
         <div style="margin-top:1.5rem;">
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;">
-            <i class="fas fa-ticket text-primary"></i> Your Recent Inquiries
-          </h4>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+            <h4 style="font-size:1rem;font-weight:700;margin:0;display:flex;align-items:center;gap:.5rem;">
+              <i class="fas fa-ticket text-primary"></i> Your Recent Inquiries
+            </h4>
+            <button type="button" id="clearTicketsBtn" class="btn-text" style="font-size:.78rem;color:var(--accent);">Clear History</button>
+          </div>
           <div id="supportTicketsWrap"></div>
         </div>
       </div>
