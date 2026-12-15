@@ -101,6 +101,7 @@
           <h3 style="margin-bottom:0;"><i class="fas fa-truck-fast"></i> Shipping Address</h3>
           <button type="button" class="btn btn-outline" id="demoFillBtn" style="padding:.35rem .75rem;font-size:.8rem;"><i class="fas fa-wand-magic-sparkles"></i> Autofill Demo Address</button>
         </div>
+        <div id="savedAddressPicker" class="saved-addr-picker"></div>
         <form id="addressForm" class="checkout-form">
           <div class="form-row">
             <div class="form-group">
@@ -472,6 +473,14 @@
         <div class="summary-row total">
           <span>Total to Pay</span>
           <span id="coTotal">₹0</span>
+        </div>
+
+        <div class="loyalty-redeem-box" id="loyaltyRedeemBox">
+          <label class="filter-check" style="margin:0;cursor:pointer;">
+            <input type="checkbox" id="loyaltyRedeemCheck"/>
+            <span>Redeem <strong id="availPointsRedeem">350</strong> ShopPoints</span>
+          </label>
+          <span class="badge badge-success" style="font-size:.7rem;">Save ₹</span>
         </div>
 
         <!-- Security Notice -->
